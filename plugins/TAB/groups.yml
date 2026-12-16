@@ -1,0 +1,52 @@
+# ===================================================================
+# Grupy rang TAB — Serwer BrutalBox.PL (Minecraft 26.4)
+# Upewnij się, że nazwy grup odpowiadają nazwom grup w LuckPerms.
+# ===================================================================
+
+wlasciciel:
+  tabprefix: "<#F83A3A>&l[WŁAŚCICIEL]</#FFFFFF> &#E0F2FE"
+  tagprefix: "<#F83A3A>&l[WŁAŚCICIEL]</#FFFFFF> &#E0F2FE"
+  customtabname: "%player%"
+  tabsuffix: " &#94A3B8[&#3B82F6%statistic_player_kills%⚔&#94A3B8]"
+  tagsuffix: ""
+
+admin:
+  tabprefix: "<#60A5FA>&l[ADMIN]</#1D4ED8> &#DBEAFE"
+  tagprefix: "<#60A5FA>&l[ADMIN]</#1D4ED8> &#DBEAFE"
+  customtabname: "%player%"
+  tabsuffix: " &#94A3B8[&#3B82F6%statistic_player_kills%⚔&#94A3B8]"
+  tagsuffix: ""
+
+moderator:
+  tabprefix: "<#22D3EE>&l[MOD]</#0284C7> &#CFFAFE"
+  tagprefix: "<#22D3EE>&l[MOD]</#0284C7> &#CFFAFE"
+  customtabname: "%player%"
+  tabsuffix: " &#94A3B8[&#3B82F6%statistic_player_kills%⚔&#94A3B8]"
+  tagsuffix: ""
+
+svip:
+  tabprefix: "<#7DD3FC>&l[SVIP]</#0369A1> &#F0F9FF"
+  tagprefix: "<#7DD3FC>&l[SVIP]</#0369A1> &#F0F9FF"
+  customtabname: "%player%"
+  tabsuffix: " &#94A3B8[&#3B82F6%statistic_player_kills%⚔&#94A3B8]"
+  tagsuffix: ""
+
+vip:
+  tabprefix: "<#93C5FD>&l[VIP]</#1E40AF> &#F8FAFC"
+  tagprefix: "<#93C5FD>&l[VIP]</#1E40AF> &#F8FAFC"
+  customtabname: "%player%"
+  tabsuffix: " &#94A3B8[&#3B82F6%statistic_player_kills%⚔&#94A3B8]"
+  tagsuffix: ""
+
+default:
+  tabprefix: "<#94A3B8>&l[GRACZ]</#64748B> &#CBD5E1"
+  tagprefix: "<#94A3B8>&l[GRACZ]</#64748B> &#CBD5E1"
+  customtabname: "%player%"
+  tabsuffix: " &#94A3B8[&#3B82F6%statistic_player_kills%⚔&#94A3B8]"
+  tagsuffix: ""
+
+_DEFAULT_:
+  tabprefix: "&#94A3B8[GRACZ] &#F8FAFC"
+  tagprefix: "&#94A3B8[GRACZ] &#F8FAFC"
+  customtabname: "%player%"
+  tabsuffix: " &#94A3B8[&#3B82F6%statistic_player_kills%⚔&#94A3B8]"

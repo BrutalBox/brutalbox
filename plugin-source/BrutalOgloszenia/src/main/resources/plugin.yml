@@ -1,0 +1,25 @@
+name: BrutalOgloszenia
+version: '1.0.0'
+main: pl.brutalbox.ogloszenia.BrutalOgloszeniaPlugin
+api-version: '26.4'
+author: BrutalBox
+description: System ogłoszeń i automatycznych komunikatów BoxPvP
+
+commands:
+  ogloszenia:
+    description: Zarządzanie automatycznymi ogłoszeniami
+    aliases:
+      - ogl
+      - announcements
+    usage: /ogloszenia <toggle|reload>
+  ogloszenie:
+    description: Wysyła natychmiastowe ogłoszenie na czacie i ekranie
+    aliases:
+      - bc
+      - broadcast
+    usage: /ogloszenie <treść>
+
+permissions:
+  brutalogloszenia.admin:
+    description: Pozwala wysyłać ogłoszenia i przeładowywać config
+    default: op

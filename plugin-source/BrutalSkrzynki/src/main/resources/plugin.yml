@@ -1,0 +1,23 @@
+name: BrutalSkrzynki
+version: '1.0.0'
+main: pl.brutalbox.skrzynki.BrutalSkrzynkiPlugin
+api-version: '26.4'
+author: BrutalBox
+description: System skrzynek BoxPvP z ruletką GUI i kluczami pod /keyall
+
+commands:
+  skrzynki:
+    description: Otwiera menu skrzynek lub zarządza kluczami
+    aliases:
+      - crates
+      - skrzynka
+      - klucz
+    usage: /skrzynki [givekey <gracz> <skrzynka> <ilość>|setblock <skrzynka>|reload]
+
+permissions:
+  brutalskrzynki.use:
+    description: Pozwala otwierać skrzynki i przeglądać drop
+    default: true
+  brutalskrzynki.admin:
+    description: Pozwala nadawać klucze, ustawiać bloki skrzynek i przeładowywać config
+    default: op

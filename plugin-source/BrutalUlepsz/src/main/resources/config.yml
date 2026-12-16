@@ -1,0 +1,122 @@
+# ===================================================================
+# Konfiguracja pluginu BrutalUlepsz — Serwer BoxPvP BrutalBox
+# Wersja Minecraft: Paper 26.4 (Java 25)
+# ===================================================================
+
+gui:
+  title: "<gradient:#38BDF8:#1D4ED8><bold>BrutalBox » Ulepszanie</bold></gradient>"
+  rows: 5
+  filler-material: "BLUE_STAINED_GLASS_PANE"
+  accent-material: "LIGHT_BLUE_STAINED_GLASS_PANE"
+
+shard-item:
+  material: "PRISMARINE_SHARD"
+  name: "<gradient:#7DD3FC:#2563EB><bold>Odłamek Lodu</bold></gradient>"
+  lore:
+    - "<#94A3B8>Specjalny kryształ serwera <#38BDF8>BrutalBox"
+    - "<#94A3B8>Użyj pod komendą <#38BDF8>/ulepsz <#94A3B8>aby ulepszyć eq!"
+
+sounds:
+  success: "ENTITY_PLAYER_LEVELUP"
+  fail: "ENTITY_ITEM_BREAK"
+
+messages:
+  prefix: "<gradient:#38BDF8:#1D4ED8><bold>BrutalBox</bold></gradient> <#475569>» "
+  no-permission: "<#EF4444>Nie masz uprawnień do tej komendy!"
+  only-players: "<#EF4444>Ta komenda jest dostępna tylko dla graczy."
+  missing-source-item: "<#EF4444>Potrzebujesz przedmiotu <#38BDF8>%item% <#EF4444>w ekwipunku, aby go ulepszyć!"
+  not-enough-coins: "<#EF4444>Brakuje Ci monet! Wymagane: <#38BDF8>%cost% Monety"
+  not-enough-shards: "<#EF4444>Brakuje Ci surowca <#38BDF8>Odłamek Lodu <#EF4444>(x%cost%)!"
+  upgrade-success: "<#38BDF8>Gratulacje! <#E0F2FE>Ulepszono przedmiot na %name%<#E0F2FE>!"
+  upgrade-fail: "<#F59E0B>Ulepszenie nie powiodło się (%chance%% szansy). Surowce zostały zużyte."
+  broadcast-max: "<gradient:#38BDF8:#1D4ED8><bold>BrutalBox</bold></gradient> <#94A3B8>» Gracz <#38BDF8>%player% <#94A3B8>wykuł %name%<#94A3B8>!"
+  reloaded: "<#38BDF8>Przeładowano konfigurację pluginu BrutalUlepsz!"
+
+tiers:
+  sword-1:
+    slot: 10
+    category: "sword"
+    tier-level: 1
+    source-material: "IRON_SWORD"
+    target-material: "DIAMOND_SWORD"
+    display-name: "<gradient:#38BDF8:#1D4ED8><bold>Ostrze Brutala I</bold></gradient>"
+    coins-cost: 500
+    shards-cost: 8
+    success-chance: 90
+    broadcast-on-success: false
+    enchants:
+      sharpness: 3
+      unbreaking: 2
+  sword-2:
+    slot: 12
+    category: "sword"
+    tier-level: 2
+    source-material: "DIAMOND_SWORD"
+    target-material: "DIAMOND_SWORD"
+    display-name: "<gradient:#38BDF8:#1D4ED8><bold>Ostrze Brutala II</bold></gradient>"
+    coins-cost: 1500
+    shards-cost: 20
+    success-chance: 75
+    broadcast-on-success: false
+    enchants:
+      sharpness: 5
+      unbreaking: 3
+      fire_aspect: 1
+  sword-3:
+    slot: 14
+    category: "sword"
+    tier-level: 3
+    source-material: "DIAMOND_SWORD"
+    target-material: "NETHERITE_SWORD"
+    display-name: "<gradient:#38BDF8:#1D4ED8><bold>Ostrze Brutala III (Królewskie)</bold></gradient>"
+    coins-cost: 4500
+    shards-cost: 48
+    success-chance: 55
+    broadcast-on-success: true
+    enchants:
+      sharpness: 6
+      unbreaking: 4
+      fire_aspect: 2
+  armor-1:
+    slot: 16
+    category: "armor"
+    tier-level: 1
+    source-material: "IRON_CHESTPLATE"
+    target-material: "DIAMOND_CHESTPLATE"
+    display-name: "<gradient:#38BDF8:#1D4ED8><bold>Pancerz Lodu I</bold></gradient>"
+    coins-cost: 650
+    shards-cost: 12
+    success-chance: 85
+    broadcast-on-success: false
+    enchants:
+      protection: 3
+      unbreaking: 2
+  armor-2:
+    slot: 20
+    category: "armor"
+    tier-level: 2
+    source-material: "DIAMOND_CHESTPLATE"
+    target-material: "NETHERITE_CHESTPLATE"
+    display-name: "<gradient:#38BDF8:#1D4ED8><bold>Pancerz Lodu II (Mityczny)</bold></gradient>"
+    coins-cost: 3800
+    shards-cost: 40
+    success-chance: 60
+    broadcast-on-success: true
+    enchants:
+      protection: 5
+      unbreaking: 4
+  pickaxe-1:
+    slot: 22
+    category: "pickaxe"
+    tier-level: 1
+    source-material: "DIAMOND_PICKAXE"
+    target-material: "NETHERITE_PICKAXE"
+    display-name: "<gradient:#38BDF8:#1D4ED8><bold>Kilof Kopalni BrutalBox</bold></gradient>"
+    coins-cost: 2200
+    shards-cost: 24
+    success-chance: 80
+    broadcast-on-success: false
+    enchants:
+      efficiency: 6
+      fortune: 3
+      unbreaking: 4

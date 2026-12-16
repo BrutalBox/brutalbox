@@ -1,0 +1,45 @@
+# ===================================================================
+# Konfiguracja BrutalPiniata — Piniata Event (BrutalBox 26.4)
+# ===================================================================
+
+piniata:
+  max-hits: 150
+  duration-seconds: 180
+  bossbar-title: "<gradient:#38BDF8:#1D4ED8><bold>PINIATA BRUTALBOX</bold></gradient> <#94A3B8>(<#38BDF8>%hp%<#94A3B8>/%max_hp%)"
+  entity-name: "<gradient:#38BDF8:#1D4ED8><bold>★ PINIATA BRUTALBOX ★</bold></gradient>"
+  glowing: true
+
+auto-event:
+  enabled: true
+  interval-minutes: 45
+  min-players: 5
+
+spawn:
+  world: "world"
+  x: 0.5
+  y: 100
+  z: 0.5
+
+messages:
+  prefix: "<gradient:#38BDF8:#1D4ED8><bold>BrutalBox</bold></gradient> <#475569>» "
+  started: "<#38BDF8>Event Piniata właśnie wystartował na spawnie! Uderzaj Piniatę, aby zdobyć nagrody!"
+  ended-win: "<#38BDF8>Piniata została rozbita przez graczy! Najwięcej obrażeń zadał <#E0F2FE>%top_player% <#38BDF8>(%top_hits% uderzeń)!"
+  ended-timeout: "<#F59E0B>Czas eventu Piniata dobiegł końca."
+  already-running: "<#EF4444>Event Piniata jest już aktywny!"
+  not-running: "<#EF4444>Aktualnie żaden event Piniata nie trwa."
+  spawn-set: "<#38BDF8>Ustawiono pozycję spawnu Piniaty na Twoją aktualną lokalizację."
+  reloaded: "<#38BDF8>Przeładowano konfigurację Piniaty!"
+
+rewards:
+  odlamki:
+    label: "16x Odłamek Lodu"
+    chance: 100
+    command: "ulepsz giveodlamek %player% 16"
+  monety:
+    label: "1500 Monet BoxPvP"
+    chance: 75
+    command: "eco give %player% 1500"
+  klucz:
+    label: "1x Klucz Lodowy"
+    chance: 40
+    command: "skrzynki givekey %player% Lodowa 1"

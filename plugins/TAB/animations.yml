@@ -1,0 +1,18 @@
+# ===================================================================
+# Animacje TAB (Niebieska fala gradientowa) — BrutalBox.PL
+# ===================================================================
+
+brutalbox_logo:
+  change-interval: 120
+  texts:
+    - "<#3B82F6>&lBRUTALBOX</#1E40AF>"
+    - "<#BAE6FD>&lBRUTALBOX</#3B82F6>"
+    - "<#1E40AF>&lBRUTALBOX</#BAE6FD>"
+    - "<#3B82F6>&lBRUTALBOX</#BAE6FD>"
+
+brutalbox_ip:
+  change-interval: 150
+  texts:
+    - "<#3B82F6>&lBrutalBox.PL</#1E40AF>"
+    - "<#BAE6FD>&lBrutalBox.PL</#3B82F6>"
+    - "<#1E40AF>&lBrutalBox.PL</#3B82F6>"

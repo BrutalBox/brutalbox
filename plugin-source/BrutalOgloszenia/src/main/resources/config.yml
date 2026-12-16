@@ -1,0 +1,35 @@
+# ===================================================================
+# Konfiguracja BrutalOgloszenia — /ogloszenia (BrutalBox 26.4)
+# ===================================================================
+
+settings:
+  interval-seconds: 90
+  sound: "ENTITY_EXPERIENCE_ORB_PICKUP"
+  prefix: "<gradient:#38BDF8:#1D4ED8><bold>BRUTALBOX</bold></gradient> <#475569>» "
+  border: "<#1E3A8A><st>                                                  </st>"
+
+messages:
+  toggled-on: "<#38BDF8>Włączyłeś automatyczne ogłoszenia serwera BrutalBox."
+  toggled-off: "<#94A3B8>Wyciszyłeś automatyczne ogłoszenia."
+  reloaded: "<#38BDF8>Przeładowano ogłoszenia!"
+  no-permission: "<#EF4444>Nie masz uprawnień do tej komendy!"
+
+announcements:
+  ulepsz-info:
+    show-title: false
+    title: "<gradient:#38BDF8:#1D4ED8><bold>ULEPSZANIE EKWIPUNKU</bold></gradient>"
+    lines:
+      - "<#94A3B8>Zbieraj Odłamki Lodu na arenie i wpisz <#38BDF8>/ulepsz"
+      - "<#94A3B8>Wykuj królewski miecz oraz zbroję na <#38BDF8>BrutalBox!"
+  discord-sklep:
+    show-title: false
+    title: "<gradient:#38BDF8:#1D4ED8><bold>SPOŁECZNOŚĆ BRUTALBOX</bold></gradient>"
+    lines:
+      - "<#94A3B8>Dołącz na naszego Discorda: <#38BDF8>dc.brutalbox.pl"
+      - "<#94A3B8>Rangi VIP/SVIP oraz klucze znajdziesz na <#7DD3FC>sklep.brutalbox.pl"
+  piniata-event:
+    show-title: true
+    title: "<gradient:#38BDF8:#1D4ED8><bold>EVENT PINIATA & KEYALL</bold></gradient>"
+    lines:
+      - "<#94A3B8>Co <#38BDF8>45 minut <#94A3B8>na spawnie pojawia się Lodowa Piniata!"
+      - "<#94A3B8>Zostań na serwerze, aby zgarnąć darmowy <#38BDF8>KeyAll!"

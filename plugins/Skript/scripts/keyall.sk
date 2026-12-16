@@ -1,0 +1,31 @@
+# ===================================================================
+# Skrypt /keyall — BrutalBox (Paper 26.4 + Skript)
+# Wgraj do: plugins/Skript/scripts/keyall.sk
+# Przeładuj: /sk reload keyall
+# ===================================================================
+
+function brutalRunKeyAll(keyName: text, amount: integer):
+    loop all players:
+        set {_cmd} to "skrzynki givekey %player% %key% %amount%"
+        replace all "%%player%%" with "%loop-player%" in {_cmd}
+        replace all "%%key%%" with {_keyName} in {_cmd}
+        replace all "%%amount%%" with "%{_amount}%" in {_cmd}
+        execute console command {_cmd}
+        set {_sub} to "Każdy gracz otrzymał x%amount% Klucz %key%!"
+        replace all "%%key%%" with {_keyName} in {_sub}
+        replace all "%%amount%%" with "%{_amount}%" in {_sub}
+        send loop-player title "<#38BDF8>&lKEYALL BRUTALBOX" with subtitle {_sub} for 4 seconds
+        play sound "ui.toast.challenge_complete" with volume 1 and pitch 1.1 at loop-player
+    broadcast "<#38BDF8>&lBrutalBox <#475569>» <#38BDF8>Wszyscy gracze online (%size of all players%) otrzymali <#E0F2FE>x%{_amount}% Klucz %{_keyName}%<#38BDF8>!"
+
+command /keyall [<text>] [<integer>]:
+    permission: brutalbox.keyall.admin
+    permission message: <#EF4444>Nie masz uprawnień do tej komendy!
+    trigger:
+        set {_key} to arg-1 ? "Lodowa"
+        set {_amount} to arg-2 ? 1
+        brutalRunKeyAll({_key}, {_amount})
+
+every 30 minutes:
+    if size of all players >= 1:
+        brutalRunKeyAll("Lodowa", 1)

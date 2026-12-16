@@ -1,0 +1,24 @@
+name: BrutalUlepsz
+version: '1.0.0'
+main: pl.brutalbox.ulepsz.BrutalUlepszPlugin
+api-version: '26.4'
+author: BrutalBox
+description: System ulepszania ekwipunku BoxPvP pod komendą /ulepsz
+softdepend:
+  - Vault
+
+commands:
+  ulepsz:
+    description: Otwiera niebieskie menu ulepszania ekwipunku BrutalBox
+    aliases:
+      - upgrade
+      - ulepszanie
+    usage: /ulepsz [reload|giveodlamek]
+
+permissions:
+  brutalulepsz.use:
+    description: Pozwala używać komendy /ulepsz
+    default: true
+  brutalulepsz.admin:
+    description: Pozwala przeładować config oraz nadawać odłamki
+    default: op

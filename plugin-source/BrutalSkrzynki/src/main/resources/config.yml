@@ -1,0 +1,112 @@
+# ===================================================================
+# Konfiguracja BrutalSkrzynki — Skrzynki i Klucze (BrutalBox 26.4)
+# Kompatybilne bezpośrednio z komendą /keyall (BrutalKeyAll)
+# ===================================================================
+
+gui:
+  title: "<gradient:#38BDF8:#1D4ED8><bold>BrutalBox » Skrzynki</bold></gradient>"
+  roulette-title: "<gradient:#38BDF8:#1D4ED8><bold>Losowanie nagrody...</bold></gradient>"
+
+messages:
+  prefix: "<gradient:#38BDF8:#1D4ED8><bold>BrutalBox</bold></gradient> <#475569>» "
+  no-key: "<#EF4444>Nie posiadasz klucza <#38BDF8>%key%<#EF4444>, aby otworzyć tę skrzynkę!"
+  won-drop: "<#38BDF8>Wylosowałeś nagrodę %drop% <#38BDF8>ze skrzynki <#E0F2FE>%crate%!"
+  rare-broadcast: "<gradient:#38BDF8:#1D4ED8><bold>BrutalBox</bold></gradient> <#94A3B8>» Gracz <#38BDF8>%player% <#94A3B8>wylosował rzadki drop: %drop%<#94A3B8>!"
+  key-given: "<#38BDF8>Otrzymałeś <#E0F2FE>x%amount% %key%<#38BDF8>!"
+  block-set: "<#38BDF8>Ustawiono blok skrzynki <#E0F2FE>%crate%<#38BDF8>!"
+  reloaded: "<#38BDF8>Przeładowano skrzynki!"
+  no-permission: "<#EF4444>Nie masz uprawnień!"
+
+locations: {}
+
+crates:
+  Lodowa:
+    gui-slot: 11
+    display-name: "<gradient:#38BDF8:#1D4ED8><bold>Skrzynia Lodowa</bold></gradient>"
+    key-name: "<gradient:#7DD3FC:#2563EB><bold>Klucz Lodowy</bold></gradient>"
+    key-material: "TRIPWIRE_HOOK"
+    drops:
+      odlamki-8:
+        display-name: "<gradient:#38BDF8:#1D4ED8><bold>8x Odłamek Lodu</bold></gradient>"
+        material: "PRISMARINE_SHARD"
+        weight: 45
+        broadcast-rare: false
+        command: "ulepsz giveodlamek %player% 8"
+      monety-1000:
+        display-name: "<gradient:#38BDF8:#1D4ED8><bold>1 000 Monet BoxPvP</bold></gradient>"
+        material: "DIAMOND"
+        weight: 35
+        broadcast-rare: false
+        command: "eco give %player% 1000"
+      miecz-lodowy:
+        display-name: "<gradient:#38BDF8:#1D4ED8><bold>Miecz Lodowy (Ostrość IV)</bold></gradient>"
+        material: "DIAMOND_SWORD"
+        weight: 15
+        broadcast-rare: false
+        command: "give %player% diamond_sword[enchantments={sharpness:4,unbreaking:3}] 1"
+      odlamki-32:
+        display-name: "<gradient:#38BDF8:#1D4ED8><bold>32x Odłamek Lodu</bold></gradient>"
+        material: "NETHER_STAR"
+        weight: 5
+        broadcast-rare: true
+        command: "ulepsz giveodlamek %player% 32"
+  Krolewska:
+    gui-slot: 13
+    display-name: "<gradient:#38BDF8:#1D4ED8><bold>Skrzynia Królewska</bold></gradient>"
+    key-name: "<gradient:#7DD3FC:#2563EB><bold>Klucz Królewski</bold></gradient>"
+    key-material: "TRIPWIRE_HOOK"
+    drops:
+      odlamki-24:
+        display-name: "<gradient:#38BDF8:#1D4ED8><bold>24x Odłamek Lodu</bold></gradient>"
+        material: "PRISMARINE_SHARD"
+        weight: 40
+        broadcast-rare: false
+        command: "ulepsz giveodlamek %player% 24"
+      monety-5000:
+        display-name: "<gradient:#38BDF8:#1D4ED8><bold>5 000 Monet BoxPvP</bold></gradient>"
+        material: "DIAMOND"
+        weight: 30
+        broadcast-rare: false
+        command: "eco give %player% 5000"
+      zbroja-krolewska:
+        display-name: "<gradient:#38BDF8:#1D4ED8><bold>Królewski Napierśnik (Ochrona V)</bold></gradient>"
+        material: "NETHERITE_CHESTPLATE"
+        weight: 20
+        broadcast-rare: true
+        command: "give %player% netherite_chestplate[enchantments={protection:5,unbreaking:4}] 1"
+      klucz-mityczny:
+        display-name: "<gradient:#38BDF8:#1D4ED8><bold>1x Klucz Mityczny</bold></gradient>"
+        material: "TRIPWIRE_HOOK"
+        weight: 10
+        broadcast-rare: true
+        command: "skrzynki givekey %player% Mityczna 1"
+  Mityczna:
+    gui-slot: 15
+    display-name: "<gradient:#38BDF8:#1D4ED8><bold>Skrzynia Mityczna</bold></gradient>"
+    key-name: "<gradient:#7DD3FC:#2563EB><bold>Klucz Mityczny</bold></gradient>"
+    key-material: "AMETHYST_SHARD"
+    drops:
+      odlamki-64:
+        display-name: "<gradient:#38BDF8:#1D4ED8><bold>64x Odłamek Lodu</bold></gradient>"
+        material: "PRISMARINE_SHARD"
+        weight: 40
+        broadcast-rare: false
+        command: "ulepsz giveodlamek %player% 64"
+      miecz-mityczny:
+        display-name: "<gradient:#38BDF8:#1D4ED8><bold>Mityczne Ostrze Brutala (Ostrość VI)</bold></gradient>"
+        material: "NETHERITE_SWORD"
+        weight: 30
+        broadcast-rare: true
+        command: "give %player% netherite_sword[enchantments={sharpness:6,fire_aspect:2,unbreaking:4}] 1"
+      kilof-mityczny:
+        display-name: "<gradient:#38BDF8:#1D4ED8><bold>Kilof Kopalni (Wydajność VII)</bold></gradient>"
+        material: "NETHERITE_PICKAXE"
+        weight: 20
+        broadcast-rare: true
+        command: "give %player% netherite_pickaxe[enchantments={efficiency:7,fortune:4,unbreaking:4}] 1"
+      monety-25000:
+        display-name: "<gradient:#38BDF8:#1D4ED8><bold>25 000 Monet + Ranga VIP</bold></gradient>"
+        material: "NETHER_STAR"
+        weight: 10
+        broadcast-rare: true
+        command: "eco give %player% 25000"

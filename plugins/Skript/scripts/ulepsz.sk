@@ -1,0 +1,215 @@
+# ===================================================================
+# Skrypt /ulepsz — BrutalBox (Paper 26.4 + Skript)
+# Wgraj do: plugins/Skript/scripts/ulepsz.sk
+# Przeładuj: /sk reload ulepsz
+# Wymaga: Skript + Vault + plugin ekonomii (np. EssentialsX)
+# ===================================================================
+
+command /ulepsz [<text>] [<player>] [<integer>]:
+    aliases: /upgrade, /ulepszenia
+    trigger:
+        if arg-1 is "giveodlamek":
+            if sender does not have permission "brutalbox.ulepsz.admin":
+                send "<#EF4444>Nie masz uprawnień!" to sender
+                stop
+            if arg-2 is not set:
+                send "<#38BDF8>&lBrutalBox <#475569>» <#94A3B8>Użycie: /ulepsz giveodlamek <gracz> <ilość>" to sender
+                stop
+            set {_amount} to arg-3 ? 1
+            give {_amount} of prismarine shard named "<#38BDF8>&lOdłamek Lodu" with lore "<#94A3B8>Waluta do ulepszania ekwipunku pod /ulepsz" to arg-2
+            send "<#38BDF8>&lBrutalBox <#475569>» <#38BDF8>Nadano <#E0F2FE>x%{_amount}% <#38BDF8>&lOdłamek Lodu <#38BDF8>graczowi <#F8FAFC>%arg-2%<#38BDF8>." to sender
+            stop
+        if arg-1 is "reload":
+            if player does not have permission "brutalbox.ulepsz.admin":
+                send "<#EF4444>Nie masz uprawnień!" to player
+                stop
+            execute console command "sk reload ulepsz"
+            send "<#38BDF8>&lBrutalBox <#475569>» <#38BDF8>Przeładowano skrypt /ulepsz!" to player
+            stop
+        set {_gui} to chest inventory with 5 rows named "<#38BDF8>&lBrutalBox » Ulepszanie"
+        loop integers from 0 to 44:
+            set slot loop-integer of {_gui} to light blue stained glass pane named " "
+        set {_item0} to diamond sword named "<#38BDF8>&lOstrze Brutala I" with lore "<#7DD3FC>• Ostrość 3", "<#7DD3FC>• Niezniszczalność 2", "", "<#94A3B8>Wymagany item: <#F8FAFC>iron sword", "<#94A3B8>Koszt monet: <#38BDF8>500 Monety", "<#94A3B8>Koszt odłamków: <#7DD3FC>8x", "<#94A3B8>Szansa na sukces: <#E0F2FE>90%", "", "<#38BDF8>» Kliknij, aby ulepszyć!"
+        set slot 10 of {_gui} to {_item0}
+        set {_item1} to diamond sword named "<#38BDF8>&lOstrze Brutala II" with lore "<#7DD3FC>• Ostrość 5", "<#7DD3FC>• Niezniszczalność 3", "<#7DD3FC>• Zaklęty Ogień 1", "", "<#94A3B8>Wymagany item: <#F8FAFC>diamond sword", "<#94A3B8>Koszt monet: <#38BDF8>1500 Monety", "<#94A3B8>Koszt odłamków: <#7DD3FC>20x", "<#94A3B8>Szansa na sukces: <#E0F2FE>75%", "", "<#38BDF8>» Kliknij, aby ulepszyć!"
+        set slot 12 of {_gui} to {_item1}
+        set {_item2} to netherite sword named "<#38BDF8>&lOstrze Brutala III (Królewskie)" with lore "<#7DD3FC>• Ostrość 6", "<#7DD3FC>• Niezniszczalność 4", "<#7DD3FC>• Zaklęty Ogień 2", "", "<#94A3B8>Wymagany item: <#F8FAFC>diamond sword", "<#94A3B8>Koszt monet: <#38BDF8>4500 Monety", "<#94A3B8>Koszt odłamków: <#7DD3FC>48x", "<#94A3B8>Szansa na sukces: <#E0F2FE>55%", "", "<#38BDF8>» Kliknij, aby ulepszyć!"
+        set slot 14 of {_gui} to {_item2}
+        set {_item3} to diamond chestplate named "<#38BDF8>&lPancerz Lodu I" with lore "<#7DD3FC>• Ochrona 3", "<#7DD3FC>• Niezniszczalność 2", "", "<#94A3B8>Wymagany item: <#F8FAFC>iron chestplate", "<#94A3B8>Koszt monet: <#38BDF8>650 Monety", "<#94A3B8>Koszt odłamków: <#7DD3FC>12x", "<#94A3B8>Szansa na sukces: <#E0F2FE>85%", "", "<#38BDF8>» Kliknij, aby ulepszyć!"
+        set slot 16 of {_gui} to {_item3}
+        set {_item4} to netherite chestplate named "<#38BDF8>&lPancerz Lodu II (Mityczny)" with lore "<#7DD3FC>• Ochrona 5", "<#7DD3FC>• Niezniszczalność 4", "", "<#94A3B8>Wymagany item: <#F8FAFC>diamond chestplate", "<#94A3B8>Koszt monet: <#38BDF8>3800 Monety", "<#94A3B8>Koszt odłamków: <#7DD3FC>40x", "<#94A3B8>Szansa na sukces: <#E0F2FE>60%", "", "<#38BDF8>» Kliknij, aby ulepszyć!"
+        set slot 20 of {_gui} to {_item4}
+        set {_item5} to netherite pickaxe named "<#38BDF8>&lKilof Kopalni BrutalBox" with lore "<#7DD3FC>• Wydajność 6", "<#7DD3FC>• Szczęście 3", "<#7DD3FC>• Niezniszczalność 4", "", "<#94A3B8>Wymagany item: <#F8FAFC>diamond pickaxe", "<#94A3B8>Koszt monet: <#38BDF8>2200 Monety", "<#94A3B8>Koszt odłamków: <#7DD3FC>24x", "<#94A3B8>Szansa na sukces: <#E0F2FE>80%", "", "<#38BDF8>» Kliknij, aby ulepszyć!"
+        set slot 22 of {_gui} to {_item5}
+        set slot 40 of {_gui} to sunflower named "<#38BDF8>&lTwój Portfel BoxPvP" with lore "<#94A3B8>Monety: <#38BDF8>%player's balance%", "<#94A3B8>Wymagane odłamki: <#7DD3FC>Odłamek Lodu"
+        set metadata tag "BrutalUlepszGUI" of player to {_gui}
+        open (metadata tag "BrutalUlepszGUI" of player) to player
+
+on inventory click:
+    if event-inventory is (metadata tag "BrutalUlepszGUI" of player):
+        cancel event
+        if index of event-slot is 10:
+            if player does not have 1 of iron sword:
+                send "<#38BDF8>&lBrutalBox <#475569>» <#EF4444>Musisz posiadać w ekwipunku: <#F8FAFC>iron sword<#EF4444>!" to player
+                play sound "entity.villager.no" with volume 1 and pitch 1 at player
+                stop
+            if player's balance < 500:
+                send "<#38BDF8>&lBrutalBox <#475569>» <#EF4444>Brakuje Ci monet! Wymagane: <#38BDF8>500<#EF4444>." to player
+                play sound "entity.villager.no" with volume 1 and pitch 1 at player
+                stop
+            if player does not have 8 of prismarine shard named "<#38BDF8>&lOdłamek Lodu":
+                send "<#38BDF8>&lBrutalBox <#475569>» <#EF4444>Brakuje Ci <#7DD3FC>8x <#38BDF8>&lOdłamek Lodu<#EF4444>!" to player
+                play sound "entity.villager.no" with volume 1 and pitch 1 at player
+                stop
+            remove 500 from player's balance
+            remove 8 of prismarine shard named "<#38BDF8>&lOdłamek Lodu" from player's inventory
+            chance of 90%:
+                remove 1 of iron sword from player's inventory
+                set {_reward} to diamond sword named "<#38BDF8>&lOstrze Brutala I"
+                    enchant {_reward} with sharpness 3
+                    enchant {_reward} with unbreaking 2
+                give {_reward} to player
+                play sound "ui.toast.challenge_complete" with volume 1 and pitch 1.1 at player
+                send "<#38BDF8>&lBrutalBox <#475569>» <#38BDF8>Pomyślnie ulepszono: <#E0F2FE>Ostrze Brutala I<#38BDF8>!" to player
+
+                stop
+            play sound "entity.item.break" with volume 1 and pitch 0.9 at player
+            send "<#38BDF8>&lBrutalBox <#475569>» <#EF4444>Ulepszanie nie powiodło się, ale przedmiot pozostał bezpieczny!" to player
+        if index of event-slot is 12:
+            if player does not have 1 of diamond sword:
+                send "<#38BDF8>&lBrutalBox <#475569>» <#EF4444>Musisz posiadać w ekwipunku: <#F8FAFC>diamond sword<#EF4444>!" to player
+                play sound "entity.villager.no" with volume 1 and pitch 1 at player
+                stop
+            if player's balance < 1500:
+                send "<#38BDF8>&lBrutalBox <#475569>» <#EF4444>Brakuje Ci monet! Wymagane: <#38BDF8>1500<#EF4444>." to player
+                play sound "entity.villager.no" with volume 1 and pitch 1 at player
+                stop
+            if player does not have 20 of prismarine shard named "<#38BDF8>&lOdłamek Lodu":
+                send "<#38BDF8>&lBrutalBox <#475569>» <#EF4444>Brakuje Ci <#7DD3FC>20x <#38BDF8>&lOdłamek Lodu<#EF4444>!" to player
+                play sound "entity.villager.no" with volume 1 and pitch 1 at player
+                stop
+            remove 1500 from player's balance
+            remove 20 of prismarine shard named "<#38BDF8>&lOdłamek Lodu" from player's inventory
+            chance of 75%:
+                remove 1 of diamond sword from player's inventory
+                set {_reward} to diamond sword named "<#38BDF8>&lOstrze Brutala II"
+                    enchant {_reward} with sharpness 5
+                    enchant {_reward} with unbreaking 3
+                    enchant {_reward} with fire aspect 1
+                give {_reward} to player
+                play sound "ui.toast.challenge_complete" with volume 1 and pitch 1.1 at player
+                send "<#38BDF8>&lBrutalBox <#475569>» <#38BDF8>Pomyślnie ulepszono: <#E0F2FE>Ostrze Brutala II<#38BDF8>!" to player
+
+                stop
+            play sound "entity.item.break" with volume 1 and pitch 0.9 at player
+            send "<#38BDF8>&lBrutalBox <#475569>» <#EF4444>Ulepszanie nie powiodło się, ale przedmiot pozostał bezpieczny!" to player
+        if index of event-slot is 14:
+            if player does not have 1 of diamond sword:
+                send "<#38BDF8>&lBrutalBox <#475569>» <#EF4444>Musisz posiadać w ekwipunku: <#F8FAFC>diamond sword<#EF4444>!" to player
+                play sound "entity.villager.no" with volume 1 and pitch 1 at player
+                stop
+            if player's balance < 4500:
+                send "<#38BDF8>&lBrutalBox <#475569>» <#EF4444>Brakuje Ci monet! Wymagane: <#38BDF8>4500<#EF4444>." to player
+                play sound "entity.villager.no" with volume 1 and pitch 1 at player
+                stop
+            if player does not have 48 of prismarine shard named "<#38BDF8>&lOdłamek Lodu":
+                send "<#38BDF8>&lBrutalBox <#475569>» <#EF4444>Brakuje Ci <#7DD3FC>48x <#38BDF8>&lOdłamek Lodu<#EF4444>!" to player
+                play sound "entity.villager.no" with volume 1 and pitch 1 at player
+                stop
+            remove 4500 from player's balance
+            remove 48 of prismarine shard named "<#38BDF8>&lOdłamek Lodu" from player's inventory
+            chance of 55%:
+                remove 1 of diamond sword from player's inventory
+                set {_reward} to netherite sword named "<#38BDF8>&lOstrze Brutala III (Królewskie)"
+                    enchant {_reward} with sharpness 6
+                    enchant {_reward} with unbreaking 4
+                    enchant {_reward} with fire aspect 2
+                give {_reward} to player
+                play sound "ui.toast.challenge_complete" with volume 1 and pitch 1.1 at player
+                send "<#38BDF8>&lBrutalBox <#475569>» <#38BDF8>Pomyślnie ulepszono: <#E0F2FE>Ostrze Brutala III (Królewskie)<#38BDF8>!" to player
+                broadcast "<#38BDF8>&lBrutalBox <#94A3B8>» Gracz <#38BDF8>%player% <#94A3B8>ulepszył <#E0F2FE>Ostrze Brutala III (Królewskie)<#94A3B8>!"
+                stop
+            play sound "entity.item.break" with volume 1 and pitch 0.9 at player
+            send "<#38BDF8>&lBrutalBox <#475569>» <#EF4444>Ulepszanie nie powiodło się, ale przedmiot pozostał bezpieczny!" to player
+        if index of event-slot is 16:
+            if player does not have 1 of iron chestplate:
+                send "<#38BDF8>&lBrutalBox <#475569>» <#EF4444>Musisz posiadać w ekwipunku: <#F8FAFC>iron chestplate<#EF4444>!" to player
+                play sound "entity.villager.no" with volume 1 and pitch 1 at player
+                stop
+            if player's balance < 650:
+                send "<#38BDF8>&lBrutalBox <#475569>» <#EF4444>Brakuje Ci monet! Wymagane: <#38BDF8>650<#EF4444>." to player
+                play sound "entity.villager.no" with volume 1 and pitch 1 at player
+                stop
+            if player does not have 12 of prismarine shard named "<#38BDF8>&lOdłamek Lodu":
+                send "<#38BDF8>&lBrutalBox <#475569>» <#EF4444>Brakuje Ci <#7DD3FC>12x <#38BDF8>&lOdłamek Lodu<#EF4444>!" to player
+                play sound "entity.villager.no" with volume 1 and pitch 1 at player
+                stop
+            remove 650 from player's balance
+            remove 12 of prismarine shard named "<#38BDF8>&lOdłamek Lodu" from player's inventory
+            chance of 85%:
+                remove 1 of iron chestplate from player's inventory
+                set {_reward} to diamond chestplate named "<#38BDF8>&lPancerz Lodu I"
+                    enchant {_reward} with protection 3
+                    enchant {_reward} with unbreaking 2
+                give {_reward} to player
+                play sound "ui.toast.challenge_complete" with volume 1 and pitch 1.1 at player
+                send "<#38BDF8>&lBrutalBox <#475569>» <#38BDF8>Pomyślnie ulepszono: <#E0F2FE>Pancerz Lodu I<#38BDF8>!" to player
+
+                stop
+            play sound "entity.item.break" with volume 1 and pitch 0.9 at player
+            send "<#38BDF8>&lBrutalBox <#475569>» <#EF4444>Ulepszanie nie powiodło się, ale przedmiot pozostał bezpieczny!" to player
+        if index of event-slot is 20:
+            if player does not have 1 of diamond chestplate:
+                send "<#38BDF8>&lBrutalBox <#475569>» <#EF4444>Musisz posiadać w ekwipunku: <#F8FAFC>diamond chestplate<#EF4444>!" to player
+                play sound "entity.villager.no" with volume 1 and pitch 1 at player
+                stop
+            if player's balance < 3800:
+                send "<#38BDF8>&lBrutalBox <#475569>» <#EF4444>Brakuje Ci monet! Wymagane: <#38BDF8>3800<#EF4444>." to player
+                play sound "entity.villager.no" with volume 1 and pitch 1 at player
+                stop
+            if player does not have 40 of prismarine shard named "<#38BDF8>&lOdłamek Lodu":
+                send "<#38BDF8>&lBrutalBox <#475569>» <#EF4444>Brakuje Ci <#7DD3FC>40x <#38BDF8>&lOdłamek Lodu<#EF4444>!" to player
+                play sound "entity.villager.no" with volume 1 and pitch 1 at player
+                stop
+            remove 3800 from player's balance
+            remove 40 of prismarine shard named "<#38BDF8>&lOdłamek Lodu" from player's inventory
+            chance of 60%:
+                remove 1 of diamond chestplate from player's inventory
+                set {_reward} to netherite chestplate named "<#38BDF8>&lPancerz Lodu II (Mityczny)"
+                    enchant {_reward} with protection 5
+                    enchant {_reward} with unbreaking 4
+                give {_reward} to player
+                play sound "ui.toast.challenge_complete" with volume 1 and pitch 1.1 at player
+                send "<#38BDF8>&lBrutalBox <#475569>» <#38BDF8>Pomyślnie ulepszono: <#E0F2FE>Pancerz Lodu II (Mityczny)<#38BDF8>!" to player
+                broadcast "<#38BDF8>&lBrutalBox <#94A3B8>» Gracz <#38BDF8>%player% <#94A3B8>ulepszył <#E0F2FE>Pancerz Lodu II (Mityczny)<#94A3B8>!"
+                stop
+            play sound "entity.item.break" with volume 1 and pitch 0.9 at player
+            send "<#38BDF8>&lBrutalBox <#475569>» <#EF4444>Ulepszanie nie powiodło się, ale przedmiot pozostał bezpieczny!" to player
+        if index of event-slot is 22:
+            if player does not have 1 of diamond pickaxe:
+                send "<#38BDF8>&lBrutalBox <#475569>» <#EF4444>Musisz posiadać w ekwipunku: <#F8FAFC>diamond pickaxe<#EF4444>!" to player
+                play sound "entity.villager.no" with volume 1 and pitch 1 at player
+                stop
+            if player's balance < 2200:
+                send "<#38BDF8>&lBrutalBox <#475569>» <#EF4444>Brakuje Ci monet! Wymagane: <#38BDF8>2200<#EF4444>." to player
+                play sound "entity.villager.no" with volume 1 and pitch 1 at player
+                stop
+            if player does not have 24 of prismarine shard named "<#38BDF8>&lOdłamek Lodu":
+                send "<#38BDF8>&lBrutalBox <#475569>» <#EF4444>Brakuje Ci <#7DD3FC>24x <#38BDF8>&lOdłamek Lodu<#EF4444>!" to player
+                play sound "entity.villager.no" with volume 1 and pitch 1 at player
+                stop
+            remove 2200 from player's balance
+            remove 24 of prismarine shard named "<#38BDF8>&lOdłamek Lodu" from player's inventory
+            chance of 80%:
+                remove 1 of diamond pickaxe from player's inventory
+                set {_reward} to netherite pickaxe named "<#38BDF8>&lKilof Kopalni BrutalBox"
+                    enchant {_reward} with efficiency 6
+                    enchant {_reward} with fortune 3
+                    enchant {_reward} with unbreaking 4
+                give {_reward} to player
+                play sound "ui.toast.challenge_complete" with volume 1 and pitch 1.1 at player
+                send "<#38BDF8>&lBrutalBox <#475569>» <#38BDF8>Pomyślnie ulepszono: <#E0F2FE>Kilof Kopalni BrutalBox<#38BDF8>!" to player
+
+                stop
+            play sound "entity.item.break" with volume 1 and pitch 0.9 at player
+            send "<#38BDF8>&lBrutalBox <#475569>» <#EF4444>Ulepszanie nie powiodło się, ale przedmiot pozostał bezpieczny!" to player

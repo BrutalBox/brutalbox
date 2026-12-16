@@ -1,0 +1,19 @@
+name: BrutalKeyAll
+version: '1.0.0'
+main: pl.brutalbox.keyall.BrutalKeyAllPlugin
+api-version: '26.4'
+author: BrutalBox
+description: System rozdawania kluczy wszystkim graczom online (/keyall)
+
+commands:
+  keyall:
+    description: Rozdaje klucze wszystkim graczom online
+    aliases:
+      - klucze
+      - dajklucz
+    usage: /keyall [klucz] [ilość] | reload
+
+permissions:
+  brutalkeyall.admin:
+    description: Pozwala używać komendy /keyall
+    default: op

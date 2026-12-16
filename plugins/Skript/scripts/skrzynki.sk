@@ -1,0 +1,182 @@
+# ===================================================================
+# Skrypt /skrzynki — Skrzynki i Klucze BrutalBox (Paper 26.4 + Skript)
+# Wgraj do: plugins/Skript/scripts/skrzynki.sk
+# Przeładuj: /sk reload skrzynki
+# Działa od razu z komendą /keyall (skrzynki givekey %player% %key% %amount%)
+# ===================================================================
+
+function brutalOpenCrate_Lodowa(p: player):
+    if {_p} does not have 1 of tripwire hook named "<#7DD3FC>&lKlucz Lodowy":
+        send "<#38BDF8>&lBrutalBox <#475569>» <#EF4444>Potrzebujesz klucza <#38BDF8>Klucz Lodowy<#EF4444>!" to {_p}
+        play sound "entity.villager.no" with volume 1 and pitch 1 at {_p}
+        stop
+    remove 1 of tripwire hook named "<#7DD3FC>&lKlucz Lodowy" from {_p}'s inventory
+    play sound "entity.player.levelup" with volume 1 and pitch 1.2 at {_p}
+    set {_roll} to random integer between 1 and 100
+    if {_roll} is between 1 and 45:
+        execute console command "ulepsz giveodlamek %{_p}% 8"
+        send "<#38BDF8>&lBrutalBox <#475569>» <#38BDF8>Wylosowałeś <#E0F2FE>8x Odłamek Lodu <#38BDF8>ze skrzynki <#7DD3FC>Skrzynia Lodowa<#38BDF8>!" to {_p}
+
+        stop
+    if {_roll} is between 46 and 80:
+        execute console command "eco give %{_p}% 1000"
+        send "<#38BDF8>&lBrutalBox <#475569>» <#38BDF8>Wylosowałeś <#E0F2FE>1 000 Monet BoxPvP <#38BDF8>ze skrzynki <#7DD3FC>Skrzynia Lodowa<#38BDF8>!" to {_p}
+
+        stop
+    if {_roll} is between 81 and 95:
+        execute console command "give %{_p}% diamond_sword[enchantments={sharpness:4,unbreaking:3}] 1"
+        send "<#38BDF8>&lBrutalBox <#475569>» <#38BDF8>Wylosowałeś <#E0F2FE>Miecz Lodowy (Ostrość IV) <#38BDF8>ze skrzynki <#7DD3FC>Skrzynia Lodowa<#38BDF8>!" to {_p}
+
+        stop
+    if {_roll} is between 96 and 100:
+        execute console command "ulepsz giveodlamek %{_p}% 32"
+        send "<#38BDF8>&lBrutalBox <#475569>» <#38BDF8>Wylosowałeś <#E0F2FE>32x Odłamek Lodu <#38BDF8>ze skrzynki <#7DD3FC>Skrzynia Lodowa<#38BDF8>!" to {_p}
+        broadcast "<#38BDF8>&lBrutalBox <#94A3B8>» Gracz <#38BDF8>%{_p}% <#94A3B8>wylosował rzadki drop: <#E0F2FE>32x Odłamek Lodu<#94A3B8>!"
+        stop
+
+function brutalOpenCrate_Krolewska(p: player):
+    if {_p} does not have 1 of tripwire hook named "<#7DD3FC>&lKlucz Królewski":
+        send "<#38BDF8>&lBrutalBox <#475569>» <#EF4444>Potrzebujesz klucza <#38BDF8>Klucz Królewski<#EF4444>!" to {_p}
+        play sound "entity.villager.no" with volume 1 and pitch 1 at {_p}
+        stop
+    remove 1 of tripwire hook named "<#7DD3FC>&lKlucz Królewski" from {_p}'s inventory
+    play sound "entity.player.levelup" with volume 1 and pitch 1.2 at {_p}
+    set {_roll} to random integer between 1 and 100
+    if {_roll} is between 1 and 40:
+        execute console command "ulepsz giveodlamek %{_p}% 24"
+        send "<#38BDF8>&lBrutalBox <#475569>» <#38BDF8>Wylosowałeś <#E0F2FE>24x Odłamek Lodu <#38BDF8>ze skrzynki <#7DD3FC>Skrzynia Królewska<#38BDF8>!" to {_p}
+
+        stop
+    if {_roll} is between 41 and 70:
+        execute console command "eco give %{_p}% 5000"
+        send "<#38BDF8>&lBrutalBox <#475569>» <#38BDF8>Wylosowałeś <#E0F2FE>5 000 Monet BoxPvP <#38BDF8>ze skrzynki <#7DD3FC>Skrzynia Królewska<#38BDF8>!" to {_p}
+
+        stop
+    if {_roll} is between 71 and 90:
+        execute console command "give %{_p}% netherite_chestplate[enchantments={protection:5,unbreaking:4}] 1"
+        send "<#38BDF8>&lBrutalBox <#475569>» <#38BDF8>Wylosowałeś <#E0F2FE>Królewski Napierśnik (Ochrona V) <#38BDF8>ze skrzynki <#7DD3FC>Skrzynia Królewska<#38BDF8>!" to {_p}
+        broadcast "<#38BDF8>&lBrutalBox <#94A3B8>» Gracz <#38BDF8>%{_p}% <#94A3B8>wylosował rzadki drop: <#E0F2FE>Królewski Napierśnik (Ochrona V)<#94A3B8>!"
+        stop
+    if {_roll} is between 91 and 100:
+        execute console command "skrzynki givekey %{_p}% Mityczna 1"
+        send "<#38BDF8>&lBrutalBox <#475569>» <#38BDF8>Wylosowałeś <#E0F2FE>1x Klucz Mityczny <#38BDF8>ze skrzynki <#7DD3FC>Skrzynia Królewska<#38BDF8>!" to {_p}
+        broadcast "<#38BDF8>&lBrutalBox <#94A3B8>» Gracz <#38BDF8>%{_p}% <#94A3B8>wylosował rzadki drop: <#E0F2FE>1x Klucz Mityczny<#94A3B8>!"
+        stop
+
+function brutalOpenCrate_Mityczna(p: player):
+    if {_p} does not have 1 of amethyst shard named "<#7DD3FC>&lKlucz Mityczny":
+        send "<#38BDF8>&lBrutalBox <#475569>» <#EF4444>Potrzebujesz klucza <#38BDF8>Klucz Mityczny<#EF4444>!" to {_p}
+        play sound "entity.villager.no" with volume 1 and pitch 1 at {_p}
+        stop
+    remove 1 of amethyst shard named "<#7DD3FC>&lKlucz Mityczny" from {_p}'s inventory
+    play sound "entity.player.levelup" with volume 1 and pitch 1.2 at {_p}
+    set {_roll} to random integer between 1 and 100
+    if {_roll} is between 1 and 40:
+        execute console command "ulepsz giveodlamek %{_p}% 64"
+        send "<#38BDF8>&lBrutalBox <#475569>» <#38BDF8>Wylosowałeś <#E0F2FE>64x Odłamek Lodu <#38BDF8>ze skrzynki <#7DD3FC>Skrzynia Mityczna<#38BDF8>!" to {_p}
+
+        stop
+    if {_roll} is between 41 and 70:
+        execute console command "give %{_p}% netherite_sword[enchantments={sharpness:6,fire_aspect:2,unbreaking:4}] 1"
+        send "<#38BDF8>&lBrutalBox <#475569>» <#38BDF8>Wylosowałeś <#E0F2FE>Mityczne Ostrze Brutala (Ostrość VI) <#38BDF8>ze skrzynki <#7DD3FC>Skrzynia Mityczna<#38BDF8>!" to {_p}
+        broadcast "<#38BDF8>&lBrutalBox <#94A3B8>» Gracz <#38BDF8>%{_p}% <#94A3B8>wylosował rzadki drop: <#E0F2FE>Mityczne Ostrze Brutala (Ostrość VI)<#94A3B8>!"
+        stop
+    if {_roll} is between 71 and 90:
+        execute console command "give %{_p}% netherite_pickaxe[enchantments={efficiency:7,fortune:4,unbreaking:4}] 1"
+        send "<#38BDF8>&lBrutalBox <#475569>» <#38BDF8>Wylosowałeś <#E0F2FE>Kilof Kopalni (Wydajność VII) <#38BDF8>ze skrzynki <#7DD3FC>Skrzynia Mityczna<#38BDF8>!" to {_p}
+        broadcast "<#38BDF8>&lBrutalBox <#94A3B8>» Gracz <#38BDF8>%{_p}% <#94A3B8>wylosował rzadki drop: <#E0F2FE>Kilof Kopalni (Wydajność VII)<#94A3B8>!"
+        stop
+    if {_roll} is between 91 and 100:
+        execute console command "eco give %{_p}% 25000"
+        send "<#38BDF8>&lBrutalBox <#475569>» <#38BDF8>Wylosowałeś <#E0F2FE>25 000 Monet + Ranga VIP <#38BDF8>ze skrzynki <#7DD3FC>Skrzynia Mityczna<#38BDF8>!" to {_p}
+        broadcast "<#38BDF8>&lBrutalBox <#94A3B8>» Gracz <#38BDF8>%{_p}% <#94A3B8>wylosował rzadki drop: <#E0F2FE>25 000 Monet + Ranga VIP<#94A3B8>!"
+        stop
+
+command /skrzynki [<text>] [<text>] [<text>] [<integer>]:
+    aliases: /klucz, /crates
+    trigger:
+        if arg-1 is "givekey":
+            if sender does not have permission "brutalbox.skrzynki.admin":
+                send "<#EF4444>Nie masz uprawnień!" to sender
+                stop
+            set {_target} to arg-2 parsed as player
+            if {_target} is not set:
+                send "<#EF4444>Gracz %arg-2% jest offline!" to sender
+                stop
+            set {_amount} to arg-4 ? 1
+            if arg-3 is not set:
+                send "<#94A3B8>Użycie: /skrzynki givekey <gracz> <Lodowa|Krolewska|Mityczna> <ilość>" to sender
+                stop
+            if arg-3 is "Lodowa":
+                give {_amount} of tripwire hook named "<#7DD3FC>&lKlucz Lodowy" with lore "<#94A3B8>Otwórz w menu /skrzynki lub na spawnie!" to {_target}
+                send "<#38BDF8>&lBrutalBox <#475569>» <#38BDF8>Otrzymałeś <#E0F2FE>x%{_amount}% Klucz Lodowy<#38BDF8>!" to {_target}
+                stop
+            if arg-3 is "Krolewska":
+                give {_amount} of tripwire hook named "<#7DD3FC>&lKlucz Królewski" with lore "<#94A3B8>Otwórz w menu /skrzynki lub na spawnie!" to {_target}
+                send "<#38BDF8>&lBrutalBox <#475569>» <#38BDF8>Otrzymałeś <#E0F2FE>x%{_amount}% Klucz Królewski<#38BDF8>!" to {_target}
+                stop
+            if arg-3 is "Mityczna":
+                give {_amount} of amethyst shard named "<#7DD3FC>&lKlucz Mityczny" with lore "<#94A3B8>Otwórz w menu /skrzynki lub na spawnie!" to {_target}
+                send "<#38BDF8>&lBrutalBox <#475569>» <#38BDF8>Otrzymałeś <#E0F2FE>x%{_amount}% Klucz Mityczny<#38BDF8>!" to {_target}
+                stop
+            send "<#EF4444>Nieznana skrzynka! Dostępne: Lodowa, Krolewska, Mityczna" to sender
+            stop
+
+        if arg-1 is "setblock":
+            if player does not have permission "brutalbox.skrzynki.admin":
+                send "<#EF4444>Nie masz uprawnień!" to player
+                stop
+            if target block of player is air:
+                send "<#EF4444>Patrz na blok (np. End Chest), aby ustawić skrzynkę!" to player
+                stop
+            if arg-2 is not set:
+                send "<#94A3B8>Użycie: /skrzynki setblock <Lodowa|Krolewska|Mityczna>" to player
+                stop
+            set {brutalbox::crateblock::%location of target block of player%} to arg-2
+            send "<#38BDF8>&lBrutalBox <#475569>» <#38BDF8>Ustawiono blok skrzynki <#E0F2FE>%arg-2%<#38BDF8>!" to player
+            stop
+
+        if arg-1 is "delblock":
+            if player does not have permission "brutalbox.skrzynki.admin":
+                send "<#EF4444>Nie masz uprawnień!" to player
+                stop
+            delete {brutalbox::crateblock::%location of target block of player%}
+            send "<#38BDF8>&lBrutalBox <#475569>» <#94A3B8>Usunięto przypisanie skrzynki." to player
+            stop
+
+        set {_gui} to chest inventory with 3 rows named "<#38BDF8>&lBrutalBox » Skrzynki"
+        loop integers from 0 to 26:
+            set slot loop-integer of {_gui} to light blue stained glass pane named " "
+        set slot 11 of {_gui} to tripwire hook named "<#38BDF8>&lSkrzynia Lodowa" with lore "<#94A3B8>Klucz: <#7DD3FC>Klucz Lodowy", "", "<#F8FAFC>Możliwe dropy:", "<#7DD3FC>• 8x Odłamek Lodu <#94A3B8>(waga 45)", "<#7DD3FC>• 1 000 Monet BoxPvP <#94A3B8>(waga 35)", "<#7DD3FC>• Miecz Lodowy (Ostrość IV) <#94A3B8>(waga 15)", "<#7DD3FC>• 32x Odłamek Lodu <#94A3B8>(waga 5)", "", "<#38BDF8>» Kliknij, aby otworzyć skrzynkę!"
+        set slot 13 of {_gui} to tripwire hook named "<#38BDF8>&lSkrzynia Królewska" with lore "<#94A3B8>Klucz: <#7DD3FC>Klucz Królewski", "", "<#F8FAFC>Możliwe dropy:", "<#7DD3FC>• 24x Odłamek Lodu <#94A3B8>(waga 40)", "<#7DD3FC>• 5 000 Monet BoxPvP <#94A3B8>(waga 30)", "<#7DD3FC>• Królewski Napierśnik (Ochrona V) <#94A3B8>(waga 20)", "<#7DD3FC>• 1x Klucz Mityczny <#94A3B8>(waga 10)", "", "<#38BDF8>» Kliknij, aby otworzyć skrzynkę!"
+        set slot 15 of {_gui} to amethyst shard named "<#38BDF8>&lSkrzynia Mityczna" with lore "<#94A3B8>Klucz: <#7DD3FC>Klucz Mityczny", "", "<#F8FAFC>Możliwe dropy:", "<#7DD3FC>• 64x Odłamek Lodu <#94A3B8>(waga 40)", "<#7DD3FC>• Mityczne Ostrze Brutala (Ostrość VI) <#94A3B8>(waga 30)", "<#7DD3FC>• Kilof Kopalni (Wydajność VII) <#94A3B8>(waga 20)", "<#7DD3FC>• 25 000 Monet + Ranga VIP <#94A3B8>(waga 10)", "", "<#38BDF8>» Kliknij, aby otworzyć skrzynkę!"
+        set metadata tag "BrutalSkrzynkiGUI" of player to {_gui}
+        open (metadata tag "BrutalSkrzynkiGUI" of player) to player
+
+on inventory click:
+    if event-inventory is (metadata tag "BrutalSkrzynkiGUI" of player):
+        cancel event
+        if index of event-slot is 11:
+            close player's inventory
+            brutalOpenCrate_Lodowa(player)
+        if index of event-slot is 13:
+            close player's inventory
+            brutalOpenCrate_Krolewska(player)
+        if index of event-slot is 15:
+            close player's inventory
+            brutalOpenCrate_Mityczna(player)
+
+on right click:
+    event-block is set
+    if {brutalbox::crateblock::%location of event-block%} is "Lodowa":
+        cancel event
+        brutalOpenCrate_Lodowa(player)
+        stop
+    if {brutalbox::crateblock::%location of event-block%} is "Krolewska":
+        cancel event
+        brutalOpenCrate_Krolewska(player)
+        stop
+    if {brutalbox::crateblock::%location of event-block%} is "Mityczna":
+        cancel event
+        brutalOpenCrate_Mityczna(player)
+        stop

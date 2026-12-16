@@ -1,0 +1,135 @@
+# ===================================================================
+# Konfiguracja NEZNAMY TAB — Serwer BoxPvP: BrutalBox.PL
+# Wersja docelowa: Minecraft 26.4 (Paper / Purpur)
+# Styl: Niebieski BoxPvP (sapphire-royal)
+# ===================================================================
+
+header-footer:
+  enabled: true
+  header:
+    - "&#1E3A8A&m                                                  "
+    - ""
+    - "   %animation:brutalbox_logo%   "
+    - "&#94A3B8Tryb BoxPvP · Wersja 26.4"
+    - ""
+    - "&#94A3B8Graczy online: &#BAE6FD%online% &#94A3B8| Ping: &#3B82F6%ping%ms"
+    - "&#1E3A8A&m                                                  "
+  footer:
+    - "&#1E3A8A&m                                                  "
+    - "&#94A3B8IP Serwera: %animation:brutalbox_ip% &#94A3B8| Discord: &#F8FAFCdc.brutalbox.pl"
+    - "&#3B82F6Użyj /ulepsz aby wzmocnić swój ekwipunek!"
+    - "&#94A3B8Sklep: &#BAE6FDsklep.brutalbox.pl"
+    - "&#1E3A8A&m                                                  "
+  disable-condition: "%world%=disabledworld"
+
+tablist-name-formatting:
+  enabled: true
+  anti-override: true
+  align-tabsuffix-on-the-right: false
+  character-width-overrides: {}
+  disable-condition: "%world%=disabledworld"
+
+scoreboard-teams:
+  enabled: true
+  enable-collision: false
+  invisible-nametags: false
+  anti-override: true
+  sorting-types:
+    - "GROUPS:wlasciciel,admin,moderator,svip,vip,default"
+    - "PLACEHOLDER_A_TO_Z:%player%"
+  case-sensitive-sorting: true
+  can-see-friendly-invisibles: false
+  disable-condition: "%world%=disabledworld"
+
+playerlist-objective:
+  enabled: true
+  value: "%ping%"
+  fancy-value: "&#3B82F6%ping%ms"
+  disable-condition: "%world%=disabledworld"
+
+belowname-objective:
+  enabled: true
+  number: "%health%"
+  text: "&#3B82F6❤ &fHP"
+  fancy-display-players: "&#3B82F6%health% ❤"
+  fancy-display-default: "NPC"
+  disable-condition: "%world%=spawn"
+
+scoreboard:
+  enabled: true
+  toggle-command: /sb
+  remember-toggle-choice: true
+  hidden-by-default: false
+  use-numbers: false
+  static-number: 0
+  delay-on-join-milliseconds: 0
+  scoreboards:
+    boxpvp:
+      title: "  %animation:brutalbox_logo%  "
+      lines:
+        - "&#1E3A8A&m------------------"
+        - "&#3B82F6Nick: &#F8FAFC%player%"
+        - "&#3B82F6Ranga: %luckperms_prefix%"
+        - ""
+        - "&#BAE6FDStatystyki BoxPvP:"
+        - "&#94A3B8▸ Zabójstwa: &#F8FAFC%statistic_player_kills%"
+        - "&#94A3B8▸ Śmierci: &#F8FAFC%statistic_deaths%"
+        - "&#94A3B8▸ K/D: &#3B82F6%math_0:2_{statistic_player_kills}/({statistic_deaths}+1)%"
+        - "&#94A3B8▸ Monety: &#BAE6FD$%vault_eco_balance_formatted%"
+        - ""
+        - "&#94A3B8Online: &#3B82F6%online% &#94A3B8| Ping: &#F8FAFC%ping%ms"
+        - "&#1E3A8A&m------------------"
+        - "  %animation:brutalbox_ip%  "
+
+layout:
+  enabled: true
+  direction: COLUMNS
+  default-skin: "mineskin:1750592154"
+  enable-remaining-players-text: true
+  remaining-players-text: "&#94A3B8... i %s innych graczy"
+  empty-slot-ping-value: 1000
+  layouts:
+    boxpvp:
+      fixed-slots:
+        - "1|<#3B82F6>&l» SERWER BRUTALBOX</#1E40AF>"
+        - "2|&#94A3B8IP: &#F8FAFCBrutalBox.PL"
+        - "3|&#94A3B8Wersja: &#3B82F626.4"
+        - "4|&#94A3B8Online: &#BAE6FD%online%"
+        - "5|"
+        - "6|<#3B82F6>&l» TWOJE STATYSTYKI</#1E40AF>"
+        - "7|&#94A3B8Nick: &#F8FAFC%player%"
+        - "8|&#94A3B8Zabójstwa: &#3B82F6%statistic_player_kills%"
+        - "9|&#94A3B8Śmierci: &#3B82F6%statistic_deaths%"
+        - "10|&#94A3B8Monety: &#BAE6FD%vault_eco_balance_formatted%"
+        - "11|&#94A3B8Ping: &#F8FAFC%ping%ms"
+        - "12|"
+        - "13|<#3B82F6>&l» KOMENDY BOXPVP</#1E40AF>"
+        - "14|&#3B82F6/ulepsz &#94A3B8- Ulepsz item"
+        - "15|&#3B82F6/warp &#94A3B8- Strefy PvP"
+        - "16|&#3B82F6/sklep &#94A3B8- Sklep serwera"
+        - "17|&#3B82F6/kit &#94A3B8- Zestawy startowe"
+        - "18|&#3B82F6/discord &#94A3B8- dc.brutalbox.pl"
+        - "21|<#3B82F6>&l» LISTA GRACZY</#1E40AF>"
+        - "61|<#3B82F6>&l» TOP ZABÓJSTW</#1E40AF>"
+        - "62|&#3B82F6#1 &#F8FAFC%ajlb_lb_statistic_player_kills_1_alltime_name% &#94A3B8- &#BAE6FD%ajlb_lb_statistic_player_kills_1_alltime_value%"
+        - "63|&#3B82F6#2 &#F8FAFC%ajlb_lb_statistic_player_kills_2_alltime_name% &#94A3B8- &#BAE6FD%ajlb_lb_statistic_player_kills_2_alltime_value%"
+        - "64|&#3B82F6#3 &#F8FAFC%ajlb_lb_statistic_player_kills_3_alltime_name% &#94A3B8- &#BAE6FD%ajlb_lb_statistic_player_kills_3_alltime_value%"
+        - "65|&#3B82F6#4 &#F8FAFC%ajlb_lb_statistic_player_kills_4_alltime_name% &#94A3B8- &#BAE6FD%ajlb_lb_statistic_player_kills_4_alltime_value%"
+        - "66|&#3B82F6#5 &#F8FAFC%ajlb_lb_statistic_player_kills_5_alltime_name% &#94A3B8- &#BAE6FD%ajlb_lb_statistic_player_kills_5_alltime_value%"
+      groups:
+        players:
+          condition: "%player%!=*"
+          slots:
+            - 22-60
+
+placeholders:
+  date-format: "dd.MM.yyyy"
+  time-format: "HH:mm:ss"
+  register-tab-expansion: true
+
+ping-spoof:
+  enabled: false
+
+assign-groups-by-permissions: false
+primary-group-finding-method:
+  from-luckperms: true

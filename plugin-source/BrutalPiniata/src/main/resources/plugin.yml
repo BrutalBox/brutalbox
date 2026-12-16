@@ -1,0 +1,19 @@
+name: BrutalPiniata
+version: '1.0.0'
+main: pl.brutalbox.piniata.BrutalPiniataPlugin
+api-version: '26.4'
+author: BrutalBox
+description: Event Piniata w niebieskiej stylistyce BrutalBox
+
+commands:
+  piniata:
+    description: Zarządzanie eventem Piniata na BrutalBox
+    aliases:
+      - pinata
+      - piniataevent
+    usage: /piniata <start|stop|setspawn|reload>
+
+permissions:
+  brutalpiniata.admin:
+    description: Pozwala uruchamiać, zatrzymywać i konfigurować event Piniata
+    default: op

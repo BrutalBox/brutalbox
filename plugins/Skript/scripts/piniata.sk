@@ -1,0 +1,75 @@
+# ===================================================================
+# Skrypt /piniata — Event Piniata BrutalBox (Paper 26.4 + Skript)
+# Wgraj do: plugins/Skript/scripts/piniata.sk
+# Przeładuj: /sk reload piniata
+# ===================================================================
+
+function brutalStartPiniata(loc: location):
+    if {brutalbox::piniata::active} is true:
+        stop
+    set {brutalbox::piniata::active} to true
+    set {brutalbox::piniata::hits} to 150
+    spawn 1 llama at {_loc}
+    set {brutalbox::piniata::entity} to last spawned entity
+    set max health of last spawned entity to 2048
+    set health of last spawned entity to 2048
+    set display name of last spawned entity to "<#38BDF8>&lPINIATA BRUTALBOX <#94A3B8>(150/150)"
+    broadcast "<#38BDF8>&lBrutalBox <#475569>» <#38BDF8>Na spawnie pojawiła się <#E0F2FE>&lPiniata Event<#38BDF8>! Bij ją, aby zdobyć nagrody!"
+    loop all players:
+        send loop-player title "<#38BDF8>&lEVENT PINIATA" with subtitle "<#E0F2FE>Pojawiła się na spawnie!" for 4 seconds
+        play sound "entity.ender_dragon.growl" with volume 0.7 and pitch 1.3 at loop-player
+
+command /piniata [<text>]:
+    trigger:
+        if arg-1 is "setspawn":
+            if player does not have permission "brutalbox.piniata.admin":
+                send "<#EF4444>Nie masz uprawnień!" to player
+                stop
+            set {brutalbox::piniata::spawn} to player's location
+            send "<#38BDF8>&lBrutalBox <#475569>» <#38BDF8>Ustawiono spawn Piniaty w Twojej lokalizacji!" to player
+            stop
+        if arg-1 is "start":
+            if player does not have permission "brutalbox.piniata.admin":
+                send "<#EF4444>Nie masz uprawnień!" to player
+                stop
+            if {brutalbox::piniata::spawn} is not set:
+                set {brutalbox::piniata::spawn} to player's location
+            brutalStartPiniata({brutalbox::piniata::spawn})
+            stop
+        if arg-1 is "stop":
+            if player does not have permission "brutalbox.piniata.admin":
+                send "<#EF4444>Nie masz uprawnień!" to player
+                stop
+            kill {brutalbox::piniata::entity}
+            delete {brutalbox::piniata::entity}
+            set {brutalbox::piniata::active} to false
+            broadcast "<#38BDF8>&lBrutalBox <#475569>» <#94A3B8>Event Piniata został zatrzymany."
+            stop
+        send "<#38BDF8>&lBrutalBox <#475569>» <#94A3B8>Użycie: /piniata <setspawn|start|stop>" to player
+
+on damage of llama:
+    if event-entity is {brutalbox::piniata::entity}:
+        cancel event
+        attacker is a player
+        remove 1 from {brutalbox::piniata::hits}
+        set health of event-entity to max health of event-entity
+        set display name of event-entity to "<#38BDF8>&lPINIATA BRUTALBOX <#94A3B8>(%{brutalbox::piniata::hits}%/150)"
+        play sound "entity.llama.hurt" with volume 1 and pitch 1.2 at event-entity
+        send action bar "<#38BDF8>&lPINIATA <#94A3B8>• <#E0F2FE>Pozostało uderzeń: <#38BDF8>%{brutalbox::piniata::hits}%" to attacker
+        if {brutalbox::piniata::hits} <= 0:
+            set {_killer} to attacker
+            kill event-entity
+            delete {brutalbox::piniata::entity}
+            set {brutalbox::piniata::active} to false
+            broadcast "<#38BDF8>&lBrutalBox <#475569>» <#38BDF8>Gracz <#E0F2FE>%{_killer}% <#38BDF8>rozbił Piniatę! Nagrody rozdane!"
+            chance of 100%:
+                execute console command "ulepsz giveodlamek %{_killer}% 16"
+            chance of 75%:
+                execute console command "eco give %{_killer}% 1500"
+            chance of 40%:
+                execute console command "skrzynki givekey %{_killer}% Lodowa 1"
+
+every 45 minutes:
+    if size of all players >= 5:
+        if {brutalbox::piniata::spawn} is set:
+            brutalStartPiniata({brutalbox::piniata::spawn})

@@ -1,0 +1,27 @@
+# ===================================================================
+# Konfiguracja BrutalKeyAll — /keyall (BrutalBox 26.4)
+# ===================================================================
+
+keyall:
+  # Szablon komendy wykonywanej przez konsolę dla każdego gracza online:
+  # Przykłady:
+  # - ExcellentCrates: "excellentcrates key give %player% %key% %amount%"
+  # - CrazyCrates:     "crazycrates give p %key% %amount% %player%"
+  crate-command: "skrzynki givekey %player% %key% %amount%"
+  default-key: "Lodowa"
+  default-amount: 1
+  sound: "UI_TOAST_CHALLENGE_COMPLETE"
+
+auto-keyall:
+  enabled: true
+  interval-minutes: 30
+  bossbar-enabled: true
+  bossbar-title: "<gradient:#38BDF8:#1D4ED8><bold>DARMOWY KEYALL</bold></gradient> <#94A3B8>za <#38BDF8>%time%"
+
+messages:
+  prefix: "<gradient:#38BDF8:#1D4ED8><bold>BrutalBox</bold></gradient> <#475569>» "
+  title-header: "<gradient:#38BDF8:#1D4ED8><bold>KEYALL BRUTALBOX</bold></gradient>"
+  title-subtitle: "<#E0F2FE>Każdy gracz otrzymał x%amount% Klucz %key%!"
+  broadcast: "<#38BDF8>Wszyscy gracze online (%online%) otrzymali <#E0F2FE>x%amount% Klucz %key%<#38BDF8>!"
+  reloaded: "<#38BDF8>Przeładowano konfigurację KeyAll!"
+  no-permission: "<#EF4444>Nie masz uprawnień do tej komendy!"
